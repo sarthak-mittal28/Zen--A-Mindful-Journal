@@ -1,0 +1,469 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ video.title }} - Zen Videos</title>
+    <link rel="icon" sizes="48x48" href="{% static 'images/main.png' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8eaf9e;
+            --primary-dark: #7a9688;
+            --bg-light: #f5f1ea;
+            --bg-dark: #171b19;
+            --text-main: #2e2e2e;
+            --text-muted: #0a4521;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+        }
+
+        .navbar {
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            color: var(--primary) !important;
+            font-weight: bold;
+        }
+
+        /* === Video Detail Header === */
+        .video-detail-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-detail-header::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            left: -40%;
+            width: 180%;
+            height: 180%;
+            background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 60%);
+            animation: pulse-glow 6s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .video-detail-header h1 {
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            line-height: 1.3;
+            position: relative;
+            z-index: 1;
+        }
+
+        .video-detail-meta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            font-size: 1rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .video-detail-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* === Video Player Container === */
+        .video-detail-container {
+            max-width: 960px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .back-button:hover {
+            background-color: var(--primary-dark);
+            transform: translateX(-5px);
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Video Player */
+        .video-player-wrapper {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            margin-bottom: 40px;
+            background: #000;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .video-player-wrapper video {
+            width: 100%;
+            display: block;
+            border-radius: 16px;
+            max-height: 540px;
+            object-fit: contain;
+            background: #000;
+        }
+
+        /* Description Card */
+        .video-detail-content {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            line-height: 1.8;
+            font-size: 1.05rem;
+            animation: fadeInUp 0.6s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .video-detail-content .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .video-detail-content h2 {
+            color: var(--text-main);
+            margin-bottom: 20px;
+            font-weight: 700;
+            font-size: 1.6rem;
+        }
+
+        .video-detail-content p {
+            margin-bottom: 20px;
+            text-align: justify;
+            color: #555;
+        }
+
+        .video-info-pills {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .info-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(142, 175, 158, 0.12);
+            color: var(--primary-dark);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* === Related Videos === */
+        .related-videos {
+            margin-top: 70px;
+            padding-top: 40px;
+            border-top: 2px solid #e0e0e0;
+            animation: fadeInUp 0.6s ease 0.4s forwards;
+            opacity: 0;
+        }
+
+        .related-videos h3 {
+            color: var(--primary);
+            margin-bottom: 30px;
+            font-weight: 700;
+            font-size: 1.6rem;
+        }
+
+        .related-videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .related-video-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .related-video-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(142, 175, 158, 0.3);
+        }
+
+        .related-video-thumb {
+            position: relative;
+            width: 100%;
+            height: 170px;
+            overflow: hidden;
+        }
+
+        .related-video-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .related-video-card:hover .related-video-thumb img {
+            transform: scale(1.05);
+        }
+
+        .related-video-thumb .fallback {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .related-video-thumb .fallback i {
+            font-size: 2rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .related-video-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .related-video-card:hover .related-video-play {
+            opacity: 1;
+        }
+
+        .related-video-play i {
+            font-size: 1.3rem;
+            color: var(--primary-dark);
+            margin-left: 3px;
+        }
+
+        .related-video-content {
+            padding: 18px 20px;
+        }
+
+        .related-video-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.4;
+        }
+
+        .related-video-link {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .related-video-link:hover {
+            color: var(--primary-dark);
+        }
+
+        footer {
+            background-color: var(--bg-dark);
+            color: white;
+            margin-top: 80px;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #dcd7cf;
+            border-radius: 10px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .video-detail-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .video-detail-content {
+                padding: 25px;
+            }
+
+            .video-player-wrapper video {
+                max-height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar Include -->
+    {% include "navbar.html" %}
+
+    <!-- Video Detail Header -->
+    <div class="video-detail-header">
+        <h1>{{ video.title }}</h1>
+        <div class="video-detail-meta">
+            <div class="video-detail-meta-item">
+                <i class="bi bi-calendar3"></i>
+                <span>{{ video.created_at|date:"F j, Y" }}</span>
+            </div>
+            <div class="video-detail-meta-item">
+                <i class="bi bi-play-circle"></i>
+                <span>Video</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Detail Content -->
+    <div class="video-detail-container">
+        <a href="{% url 'videos' %}" class="back-button">
+            <i class="bi bi-arrow-left"></i> Back to Videos
+        </a>
+
+        <!-- Video Player -->
+        <div class="video-player-wrapper">
+            <video controls
+                {% if video.thumbnail %}poster="{{ video.thumbnail.url }}"{% endif %}
+                preload="metadata">
+                <source src="{{ video.video_file.url }}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+
+        <!-- Description -->
+        <div class="video-detail-content">
+            <div class="section-label">
+                <i class="bi bi-info-circle"></i>
+                About this video
+            </div>
+            <h2>{{ video.title }}</h2>
+            <p>{{ video.Description }}</p>
+
+            <div class="video-info-pills">
+                <span class="info-pill">
+                    <i class="bi bi-calendar3"></i>
+                    {{ video.created_at|date:"M d, Y" }}
+                </span>
+                <span class="info-pill">
+                    <i class="bi bi-camera-video"></i>
+                    Mindfulness
+                </span>
+                <span class="info-pill">
+                    <i class="bi bi-heart"></i>
+                    Zen Collection
+                </span>
+            </div>
+        </div>
+
+        <!-- Related Videos Section -->
+        {% if related_videos %}
+        <div class="related-videos">
+            <h3><i class="bi bi-collection-play"></i> More Videos</h3>
+            <div class="related-videos-grid">
+                {% for related in related_videos %}
+                {% if related.id != video.id %}
+                <a href="{% url 'video_detail' related.id %}" class="related-video-card" style="text-decoration: none;">
+                    <div class="related-video-thumb">
+                        {% if related.thumbnail %}
+                        <img src="{{ related.thumbnail.url }}" alt="{{ related.title }}">
+                        {% else %}
+                        <div class="fallback">
+                            <i class="bi bi-camera-video"></i>
+                        </div>
+                        {% endif %}
+                        <div class="related-video-play">
+                            <i class="bi bi-play-fill"></i>
+                        </div>
+                    </div>
+                    <div class="related-video-content">
+                        <h5 class="related-video-title">{{ related.title }}</h5>
+                        <span class="related-video-link">
+                            Watch <i class="bi bi-arrow-right"></i>
+                        </span>
+                    </div>
+                </a>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Footer Include -->
+    {% include "footer.html" %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-w76AqPfDzAzpeRsYrpZwHEXQOcKl1kT4U6t40zEXUwLnBGQjCFvR6cMB0gfGdsVVJ"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

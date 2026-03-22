@@ -1,0 +1,33 @@
+{% extends 'sidebar.html' %}
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-9 offset-md-3"> <!-- Assuming sidebar takes col-md-3, adjust offset if needed -->
+            <div class="card">
+                <div class="card-body">
+                    <form method="POST" action="">
+                        <p>{{ messages }}</p>
+                        {% csrf_token %}
+                        <h3>Write a Review</h3>
+                        
+                        <div class="form-group">
+                            <input type="text" name="reviewtitle" placeholder="Title" class="form-control">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reviewmessage">Message</label>
+                            <textarea class="form-control" name="reviewmessage" rows="5"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+{% if messages %}
+    alert("{{ messages }}");
+{% endif %}
+</script>
+{% endblock %}

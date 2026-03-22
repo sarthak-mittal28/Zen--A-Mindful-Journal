@@ -1,0 +1,428 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen - Videos</title>
+    <link rel="icon" sizes="48x48" href="{% static 'images/main.png' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8eaf9e;
+            --primary-dark: #7a9688;
+            --bg-light: #f5f1ea;
+            --bg-dark: #171b19;
+            --text-main: #2e2e2e;
+            --text-muted: #0a4521;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+        }
+
+        .navbar {
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            color: var(--primary) !important;
+            font-weight: bold;
+        }
+
+        /* === Video Header === */
+        .video-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 70px 20px;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 60%);
+            animation: pulse-glow 6s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .video-header h1 {
+            font-weight: 700;
+            font-size: 3rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .video-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .video-header .header-icon {
+            font-size: 3.5rem;
+            opacity: 0.3;
+            margin-bottom: 15px;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* === Video Grid === */
+        .video-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 1200px) {
+            .video-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .video-container {
+                grid-template-columns: repeat(1, 1fr);
+            }
+
+            .video-header h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* === Video Card === */
+        .video-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .video-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(142, 175, 158, 0.3);
+        }
+
+        /* Thumbnail wrapper */
+        .video-card-thumbnail {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .video-card-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .video-card:hover .video-card-thumbnail img {
+            transform: scale(1.08);
+        }
+
+        .video-card-thumbnail .fallback {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-card-thumbnail .fallback i {
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Play button overlay */
+        .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .video-card:hover .play-overlay {
+            opacity: 1;
+        }
+
+        .play-btn {
+            width: 64px;
+            height: 64px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.35);
+        }
+
+        .play-btn i {
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            margin-left: 4px;
+        }
+
+        /* Card Content */
+        .video-card-content {
+            padding: 22px 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            color: #888;
+            margin-bottom: 12px;
+        }
+
+        .video-card-date {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .video-card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .video-card-title a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        .video-card-title a:hover {
+            color: var(--primary);
+        }
+
+        .video-card-desc {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 18px;
+            flex-grow: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .video-card-button {
+            background-color: var(--primary);
+            color: white;
+            padding: 11px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            align-self: flex-start;
+        }
+
+        .video-card-button:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.05);
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Empty state */
+        .empty-videos {
+            text-align: center;
+            padding: 80px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-videos .empty-icon {
+            font-size: 4rem;
+            opacity: 0.3;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .empty-videos h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .empty-videos p {
+            font-size: 1.1rem;
+            opacity: 0.7;
+        }
+
+        footer {
+            background-color: var(--bg-dark);
+            color: white;
+            margin-top: 80px;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #dcd7cf;
+            border-radius: 10px;
+        }
+
+        /* Fade-in animation */
+        .video-card {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .video-card:nth-child(1) { animation-delay: 0.1s; }
+        .video-card:nth-child(2) { animation-delay: 0.2s; }
+        .video-card:nth-child(3) { animation-delay: 0.3s; }
+        .video-card:nth-child(4) { animation-delay: 0.4s; }
+        .video-card:nth-child(5) { animation-delay: 0.5s; }
+        .video-card:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar Include -->
+    {% include "navbar.html" %}
+
+    <!-- Video Header -->
+    <div class="video-header">
+        <i class="bi bi-play-circle header-icon"></i>
+        <h1>Mindfulness Videos</h1>
+        <p>Discover calming music, guided meditations, and insights for your mindful journey</p>
+    </div>
+
+    <!-- Video Grid -->
+    <div class="container-fluid">
+        {% if videos %}
+        <div class="video-container">
+            {% for video in videos %}
+            <div class="video-card">
+                <!-- Thumbnail -->
+                <div class="video-card-thumbnail">
+                    {% if video.thumbnail %}
+                    <img src="{{ video.thumbnail.url }}" alt="{{ video.title }}">
+                    {% else %}
+                    <div class="fallback">
+                        <i class="bi bi-camera-video"></i>
+                    </div>
+                    {% endif %}
+
+                    <!-- Play overlay -->
+                    <a href="{% url 'video_detail' video.id %}" class="play-overlay">
+                        <div class="play-btn">
+                            <i class="bi bi-play-fill"></i>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Content -->
+                <div class="video-card-content">
+                    <div class="video-card-meta">
+                        <div class="video-card-date">
+                            <i class="bi bi-calendar3"></i>
+                            {{ video.created_at|date:"M d, Y" }}
+                        </div>
+                    </div>
+
+                    <h2 class="video-card-title">
+                        <a href="{% url 'video_detail' video.id %}">{{ video.title }}</a>
+                    </h2>
+
+                    <p class="video-card-desc">{{ video.Description|truncatewords:20 }}</p>
+
+                    <a href="{% url 'video_detail' video.id %}" class="video-card-button">
+                        Watch Now <i class="bi bi-play-circle"></i>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-videos">
+            <i class="bi bi-camera-video empty-icon"></i>
+            <h2>No Videos Yet</h2>
+            <p>Check back soon for calming videos and guided meditations.</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Footer Include -->
+    {% include "footer.html" %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-w76AqPfDzAzpeRsYrpZwHEXQOcKl1kT4U6t40zEXUwLnBGQjCFvR6cMB0gfGdsVVJ"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

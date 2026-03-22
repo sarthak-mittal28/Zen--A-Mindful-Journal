@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Journal - Zen</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script>
+
+    <style>
+
+   .ck-editor__editable_inline {
+    min-height: 400px;
+}
+        :root {
+            --primary: #8eaf9e;
+            --primary-dark: #7a9688;
+            --bg-light: #f5f1ea;
+            --bg-dark: #171b19;
+            --text-main: #2e2e2e;
+            --text-muted: #0a4521;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+        }
+
+        /* Navbar */
+        .navbar {
+            backdrop-filter: blur(8px);
+            background: rgba(245, 241, 234, 0.9);
+            border-bottom: 1px solid rgba(142, 175, 158, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 900;
+            font-size: 1.3rem;
+            color: var(--text-main) !important;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar-brand img {
+            height: 40px;
+            width: auto;
+        }
+
+        .nav-link {
+            color: var(--text-main) !important;
+            font-weight: 500;
+            margin: 0 5px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+
+        .btn-primary-custom {
+            background: var(--primary);
+            border: none;
+            border-radius: 50px;
+            padding: 8px 24px;
+            color: white;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary-custom:hover {
+            background: var(--primary-dark);
+            color: white;
+        }
+
+        /* Page Container */
+        .page-container {
+            padding: 50px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(142, 175, 158, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            display: block;
+        }
+
+        .form-control,
+        .form-select {
+            border: 2px solid rgba(142, 175, 158, 0.2);
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(142, 175, 158, 0.1);
+            outline: none;
+        }
+
+        .form-control::placeholder {
+            color: #999;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 200px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Checkbox */
+        .form-check {
+            padding: 0;
+            margin-bottom: 25px;
+        }
+
+        .form-check-input {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            border: 2px solid rgba(142, 175, 158, 0.3);
+            border-radius: 6px;
+            margin-right: 10px;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .form-check-label {
+            cursor: pointer;
+            color: var(--text-main);
+            font-weight: 500;
+            margin-bottom: 0;
+        }
+
+        /* Image Preview */
+        .image-preview-container {
+            margin-top: 15px;
+        }
+
+        .image-preview {
+            max-width: 300px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .image-info {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            padding: 10px 15px;
+            background: rgba(142, 175, 158, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid var(--primary);
+        }
+
+        /* Info Alert */
+        .info-box {
+            background: linear-gradient(135deg, rgba(142, 175, 158, 0.1), rgba(142, 175, 158, 0.05));
+            border-left: 4px solid var(--primary);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Form Actions */
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-custom {
+            padding: 12px 32px;
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-save {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-save:hover {
+            background: var(--primary-dark);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(142, 175, 158, 0.3);
+        }
+
+        .btn-cancel {
+            background: transparent;
+            color: var(--text-main);
+            border: 2px solid rgba(142, 175, 158, 0.3);
+        }
+
+        .btn-cancel:hover {
+            background: rgba(142, 175, 158, 0.1);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: white;
+            margin-top: 60px;
+            border-top: 1px solid rgba(142, 175, 158, 0.1);
+        }
+
+        footer a {
+            text-decoration: none;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        footer a:hover {
+            color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-container {
+                padding: 30px 15px;
+            }
+
+            .form-card {
+                padding: 25px;
+            }
+
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn-custom {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #dcd7cf;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/Homepage/">
+                <i class="bi bi-journal-text"></i>
+                Zen
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navmenu">
+                <ul class="navbar-nav gap-3">
+                    <li class="nav-item"><a class="nav-link" href="/Homepage/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/viewjournal/">My Journals</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/user_profile/">Profile</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/contact/">Contact</a></li>
+                </ul>
+                <a href="/logout/" class="btn-primary-custom ms-3">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="page-container">
+        <div class="page-header">
+            <h1>Edit Journal Entry</h1>
+            <p>Update your journal and make it perfect</p>
+        </div>
+
+        <div class="form-card">
+            <div class="info-box">
+                <i class="bi bi-info-circle"></i> Make changes to your journal entry and save them.
+            </div>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <!-- Title -->
+                <div class="form-group">
+                    <label for="title" class="form-label">Journal Title *</label>
+                    <input type="text" class="form-control" id="title" name="title" value="{{ journal.Title }}"
+                        placeholder="Enter journal title" required>
+                </div>
+
+                <!-- Content -->
+                <div class="form-group">
+                    <label for="content" class="form-label">Journal Content *</label>
+                    <textarea class="form-control" id="content" name="content" placeholder="Write your thoughts here..."
+                        required>{{ journal.Content }}</textarea>
+                </div>
+
+                <!-- Category -->
+                <div class="form-group">
+                    <label for="category" class="form-label">Category</label>
+                    <select class="form-select" id="category" name="category">
+                        <option value="">No Category</option>
+                        {% for category in categories %}
+                            {% if journal.category.id == category.id %}
+                                <option value="{{ category.id }}" selected>{{ category.category_Name }}</option>
+                            {% else %}
+                                <option value="{{ category.id }}">{{ category.category_Name }}</option>
+                            {% endif %}
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Mood -->
+                <div class="form-group">
+                    <label for="mood" class="form-label">Mood</label>
+                    <select class="form-select" id="mood" name="mood">
+                        <option value="">Select Mood</option>
+                        <option value="Happy" {% if journal.mood_choices == 'Happy' %}selected{% endif %}>😊 Happy</option>
+                        <option value="Sad" {% if journal.mood_choices == 'Sad' %}selected{% endif %}>😢 Sad</option>
+                        <option value="Excited" {% if journal.mood_choices == 'Excited' %}selected{% endif %}>🎉 Excited</option>
+                        <option value="Anxious" {% if journal.mood_choices == 'Anxious' %}selected{% endif %}>😰 Anxious</option>
+                        <option value="Calm" {% if journal.mood_choices == 'Calm' %}selected{% endif %}>😌 Calm</option>
+                        <option value="Angry" {% if journal.mood_choices == 'Angry' %}selected{% endif %}>😠 Angry</option>
+                        <option value="Grateful" {% if journal.mood_choices == 'Grateful' %}selected{% endif %}>🙏 Grateful</option>
+                        <option value="Tired" {% if journal.mood_choices == 'Tired' %}selected{% endif %}>😴 Tired</option>
+                        <option value="Motivated" {% if journal.mood_choices == 'Motivated' %}selected{% endif %}>💪 Motivated</option>
+                        <option value="Confused" {% if journal.mood_choices == 'Confused' %}selected{% endif %}>🤔 Confused</option>
+                    </select>
+                </div>
+
+                <!-- Image -->
+                <div class="form-group">
+                    <label for="image" class="form-label">Journal Image (Optional)</label>
+                    <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                    
+                    {% if journal.image %}
+                        <div class="image-preview-container">
+                            <img src="{{ journal.image.url }}" alt="Current Journal Image" class="image-preview">
+                            <div class="image-info">
+                                <i class="bi bi-info-circle"></i> Current image is displayed above. Upload a new image to replace it.
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Favorite Checkbox -->
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="is_favorite" name="is_favorite"
+                        {% if journal.is_favorite %}checked{% endif %}>
+                    <label class="form-check-label" for="is_favorite">
+                        ⭐ Mark as Favorite
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label for="visibility" class="form-label">Visibility</label>
+                    <select class="form-select" id="visibility" name="visibility">
+                        <option value="Private" {% if journal.visibility == 'Private' %}selected{% endif %}>🔒 Private</option>
+                        <option value="Public" {% if journal.visibility == 'Public' %}selected{% endif %}>🌐 Public</option>
+                    </select>
+                </div>
+
+                <!-- Actions -->
+                <div class="form-actions">
+                    <button type="submit" class="btn-custom btn-save">
+                        <i class="bi bi-check-circle"></i> Save Changes
+                    </button>
+                    <a href="/viewjournal/" class="btn-custom btn-cancel">
+                        <i class="bi bi-x-circle"></i> Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="py-5 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="fw-bold">Zen AI Journal</h5>
+                    <p class="text-muted small">
+                        Mindful journaling for modern thinkers.
+                        Built with mindfulness.
+                    </p>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="fw-bold">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/Homepage/" class="text-muted small">Home</a></li>
+                        <li><a href="/user_profile/" class="text-muted small">Profile</a></li>
+                        <li><a href="/contact/" class="text-muted small">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="fw-bold">Get In Touch</h5>
+                    <p class="text-muted small">
+                        Have questions? We're here to help.
+                    </p>
+                </div>
+            </div>
+            <hr class="my-4">
+            <p class="text-muted text-center small">© 2026 Zen AI Journal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+     <script>
+        ClassicEditor
+            .create(document.querySelector('#content'), {
+                toolbar: [
+                    'heading', '|',
+                    'bold', 'italic', 'underline', '|',
+                    'bulletedList', 'numberedList', '|',
+                    'blockQuote', 'link', '|',
+                    'undo', 'redo'
+                ],
+                placeholder: 'Write your journal entry here...'
+            })
+            .catch(error => {
+                console.error(error);
+            });
+    </script>
+</body>
+
+</html>

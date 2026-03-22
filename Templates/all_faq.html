@@ -1,0 +1,34 @@
+{% include 'navbar.html' %}
+
+
+<div class="container">
+    <h2 class="faq-heading" style="text-align: center;">Frequently Asked Questions</h2>
+
+{% for i in results %}
+<div class="accordion" id="accordionExample">
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+    
+      <button class="accordion-button"  style="background-color: white;" data-bs-toggle="collapse" data-bs-target="#collapseOne{{i.id}}" aria-expanded="true" aria-controls="collapseOne{{i.id}}">
+        <h6>{{i.question}}</h6>
+      </button>
+    </div>
+    </h2>
+    
+    <div id="collapseOne{{i.id}}" class="accordion-collapse collapse  border rounded" 
+    style="background-color:white;" data-bs-parent="#accordionExample">
+      <div class="accordion-body">
+       
+       <p>{{i.answer}}</p> 
+      </div>
+    </div>
+  </div>
+  
+  
+
+   
+
+
+{% endfor %}
+
+{% include 'footer.html' %}

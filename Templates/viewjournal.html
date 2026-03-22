@@ -1,0 +1,436 @@
+{% load static  %} 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Journals - Zen</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #8eaf9e;
+            --primary-dark: #7a9688;
+            --bg-light: #f5f1ea;
+            --bg-dark: #171b19;
+            --text-main: #2e2e2e;
+            --text-muted: #0a4521;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+        }
+
+        /* Navbar */
+        .navbar {
+            backdrop-filter: blur(8px);
+            background: rgba(245, 241, 234, 0.9);
+        }
+
+        .btn-primary-custom {
+            background: var(--primary);
+            border: none;
+            border-radius: 50px;
+            padding: 10px 28px;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .btn-primary-custom:hover {
+            background: var(--primary-dark);
+            color: white;
+        }
+
+        /* Page Header */
+        .page-header {
+            margin: 40px 0 50px 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        /* Journal Cards */
+        .journal-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(142, 175, 158, 0.1);
+            transition: 0.3s ease;
+        }
+
+        .journal-card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+            transform: translateY(-2px);
+        }
+
+        .journal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .journal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 0;
+            flex: 1;
+        }
+
+        .favorite-badge {
+            background: #ffd700;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Metadata */
+        .journal-meta {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .category-badge {
+            background: linear-gradient(135deg, rgba(142, 175, 158, 0.2), rgba(142, 175, 158, 0.1));
+            color: var(--primary-dark);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid rgba(142, 175, 158, 0.3);
+        }
+
+        .mood-badge {
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: white;
+            background: var(--primary);
+        }
+
+        /* Journal Content */
+        .journal-content {
+            color: var(--text-main);
+            line-height: 1.7;
+            margin: 20px 0;
+            font-size: 1rem;
+            max-height: 220px;
+            overflow: hidden;
+        }
+
+        .journal-content.truncated::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: linear-gradient(transparent, white);
+        }
+
+        .journal-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin: 20px 0;
+            max-height: 300px;
+            object-fit: cover;
+        }
+
+        /* Action Buttons */
+        .journal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-action {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 50px;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            cursor: pointer;
+            transition: 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-action:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-delete {
+            border-color: #dc3545;
+            color: #dc3545;
+        }
+
+        .btn-delete:hover {
+            background: #dc3545;
+            color: white;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 80px 40px;
+            margin: 60px 0;
+        }
+
+        .empty-state h2 {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 16px;
+            color: var(--text-main);
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(142, 175, 158, 0.15), rgba(142, 175, 158, 0.08));
+            border-radius: 30px;
+            padding: 48px 40px;
+            margin: 60px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .cta-section h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+            color: var(--text-main);
+        }
+
+        .cta-section p {
+            color: var(--text-muted);
+            margin: 8px 0 0 0;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #dcd7cf;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .journal-card {
+                padding: 20px;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .journal-meta {
+                gap: 12px;
+            }
+
+            .cta-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .journal-actions {
+                flex-direction: column;
+            }
+
+            .btn-action {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+                <img src="{%static 'images/zen.png' %}" alt="Zen Logo" style="height: 50px; width: auto;">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navmenu">
+                <ul class="navbar-nav gap-3">
+                    <li class="nav-item"><a class="nav-link" href="/Homepage/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/user_profile/">Profile</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/allcategories/">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/contact/">Contact</a></li>
+                </ul>
+                <a href="/logout/" class="btn btn-primary-custom ms-3">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <section class="container">
+        <div class="page-header">
+            <h1>My Journals</h1>
+            <p>Welcome back, <strong>{{ user.Name }}</strong>! Here are all your journal entries.</p>
+        </div>
+    </section>
+
+    <!-- JOURNALS -->
+    <section class="container mb-5">
+        {% if journals %}
+            {% for journal in journals %}
+                <div class="journal-card">
+                    <div class="journal-header">
+                        <h2 class="journal-title">{{ journal.Title }}</h2>
+                        {% if journal.is_favorite %}
+                            <span class="favorite-badge">⭐ Favorite</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="journal-meta">
+                        <span class="meta-item">
+                            📅 {{ journal.created_at|date:"M d, Y" }}
+                        </span>
+                        <span class="meta-item">
+                            🕐 {{ journal.created_at|time:"H:i" }}
+                        </span>
+                        {% if journal.category %}
+                            <span class="category-badge">{{ journal.category.category_Name }}</span>
+                        {% endif %}
+                        {% if journal.mood_choices %}
+                            <span class="mood-badge">😊 {{ journal.mood_choices }}</span>
+                        {% endif %}
+                    </div>
+
+                    {% if journal.image %}
+                        <img src="{{ journal.image.url }}" alt="Journal Image" class="journal-image">
+                    {% endif %}
+
+                    <div class="journal-content">
+                        {{ journal.Content|safe|truncatewords:60 }}
+                    </div>
+
+                    <div class="journal-actions">
+                        <a href="/editjournal/{{ journal.id }}/" class="btn-action">
+                            ✏️ Edit
+                        </a>
+                        <a href="/deletejournal/{{ journal.id }}/" class="btn-action btn-delete" 
+                           onclick="return confirm('Are you sure you want to delete this journal?');">
+                            🗑️ Delete
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <h2>📖 No Journals Yet</h2>
+                <p>Start your mindful journaling journey today. Create your first journal entry.</p>
+                <a href="/addjournal/" class="btn btn-primary-custom">Start Writing</a>
+            </div>
+        {% endif %}
+    </section>
+
+    <!-- CTA -->
+    <section class="container mb-5">
+        <div class="cta-section">
+            <div>
+                <h3>Ready to write your next journal?</h3>
+                <p>Capture your thoughts and emotions.</p>
+            </div>
+            <a href="/addjournal/" class="btn btn-primary-custom">New Entry</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-5 mt-5 border-top" style="background: white;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="fw-bold">Zen AI Journal</h5>
+                    <p class="text-muted small">
+                        Mindful journaling for modern thinkers.
+                        Built with mindfulness.
+                    </p>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="fw-bold">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/Homepage/" class="text-muted small" style="text-decoration: none;">Home</a></li>
+                        <li><a href="/user_profile/" class="text-muted small" style="text-decoration: none;">Profile</a></li>
+                        <li><a href="/contact/" class="text-muted small" style="text-decoration: none;">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="fw-bold">Get In Touch</h5>
+                    <p class="text-muted small">
+                        Have questions? We're here to help.
+                    </p>
+                </div>
+            </div>
+            <hr class="my-4">
+            <p class="text-muted text-center small">© 2026 Zen AI Journal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

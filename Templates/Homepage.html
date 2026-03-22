@@ -1,0 +1,237 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Zen- A Mindful Journal App</title>
+    <link rel="icon" sizes="48x48" href="{% static 'images/main.png' %}">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #8eaf9e;
+            --primary-dark: #7a9688;
+            --bg-light: #f5f1ea;
+            --bg-dark: #171b19;
+            --text-main: #2e2e2e;
+            --text-muted: #0a4521;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+        }
+
+        /* Navbar */
+        .navbar {
+            backdrop-filter: blur(8px);
+            background: rgba(245, 241, 234, 0.9);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 85vh;
+            background:
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.25)),
+                url('https://images.unsplash.com/photo-1501785888041-af3ef285b470') center/cover no-repeat;
+            border-radius: 24px;
+            color: white;
+        }
+
+        .hero h1 {
+            font-weight: 900;
+        }
+
+        .btn-primary-custom {
+            background: var(--primary);
+            border: none;
+            border-radius: 50px;
+            padding: 10px 28px;
+        }
+
+        .btn-primary-custom:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Feature Cards */
+        .feature-card {
+            border-radius: 20px;
+            transition: 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(142, 175, 158, 0.15), rgba(142, 175, 158, 0.08));
+            border-radius: 30px;
+        }
+
+        /* Footer */
+        footer {
+            background: white;
+        }
+
+        footer a {
+            text-decoration: none;
+            color: var(--text-muted);
+        }
+
+        footer a:hover {
+            color: var(--primary);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #dcd7cf;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+                <img src="{%static 'images/zen.png' %}" alt="Zen Logo" style="height: 100px; width: 100%;">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+                <span class="navbar-toggler-icon"></span> 
+                
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navmenu">
+                <ul class="navbar-nav gap-3">
+                    <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Videos</a></li>
+                </ul>
+                <a href="#" class="btn btn-primary-custom ms-3">Start Journaling</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="container my-5">
+        <div class="hero d-flex flex-column justify-content-center align-items-center text-center p-5">
+            <h1 class="display-4">Write. Reflect. Evolve.</h1>
+            <p class="lead mt-3 col-lg-7">
+                Experience clarity through mindful journaling powered by AI.
+                Discover hidden emotional patterns and grow daily.
+            </p>
+            <div class="mt-4 d-flex gap-3">
+                <a href="#" class="btn btn-primary-custom">Start Journey</a>
+                <a href="#" class="btn btn-outline-light rounded-pill px-4">Watch Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="container my-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Mindfulness Meets Technology</h2>
+            <p class="text-muted">AI-driven insights without disrupting your inner peace.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card feature-card p-4 border-0 shadow-sm">
+                    <h5 class="fw-bold">AI Sentiment Analysis</h5>
+                    <p class="text-muted">Understand emotional trends over time.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card feature-card p-4 border-0 shadow-sm">
+                    <h5 class="fw-bold">Mood Tracking</h5>
+                    <p class="text-muted">Visualize daily emotional patterns.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card feature-card p-4 border-0 shadow-sm">
+                    <h5 class="fw-bold">Guided Reflection</h5>
+                    <p class="text-muted">AI prompts to deepen awareness.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="container my-5">
+        <div class="cta-section p-5 d-flex flex-column flex-lg-row justify-content-between align-items-center">
+            <div>
+                <h3 class="fw-bold">Ready to begin your mindful journey?</h3>
+                <p class="text-muted">No credit card required.</p>
+            </div>
+            <a href="#" class="btn btn-primary-custom mt-3 mt-lg-0">Get Started Free</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-5 mt-5 border-top">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <img src="{%static 'images/zen.png' %}" alt="Zen Logo" style="height: 100px; width: 150px;">
+                    <p class="text-muted small">
+                        Mindful journaling for modern thinkers.
+                        Built with mindfulness in India.
+                    </p>
+                </div>
+
+                <div class="col-md-2">
+                    <h6 class="fw-bold">Product</h6>
+                    <a href="#">Features</a><br>
+                    <a href="#">Pricing</a>
+                </div>
+
+                <div class="col-md-2">
+                    <h6 class="fw-bold">Company</h6>
+                    <a href="#">About</a><br>
+                    <a href="#">Blog</a>
+                </div>
+
+                <div class="col-md-2">
+                    <h6 class="fw-bold">Legal</h6>
+                    <a href="#">Privacy</a><br>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+
+            <div class="text-center mt-4 small text-muted">
+                © 2026 Zen - A Mindful Journal. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html> 
