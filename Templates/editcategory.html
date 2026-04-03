@@ -1,68 +1,59 @@
-{% extends 'sidebar.html' %} {% block content %} {% load static %}
-
-<link rel="stylesheet" href="{% static 'css/editcategory.css' %}" />
-
-<div class="container-fluid">
-    <div class="row">
-        <div class="col-2"></div>
-        <div class="col-7">
-<div class="editcat-wrapper">
-    <div class="editcat-card">
-
-        <!-- Icon badge -->
-        <div class="editcat-icon">
-            <i class="bi bi-pencil-square"></i>
-        </div>
-
-        <h2>Edit Category</h2>
-        <p class="subtitle">Rename your category to keep your journals neatly organised.</p>
-
-        <!-- Current value display -->
-        <div class="editcat-current">
-            <i class="bi bi-tag-fill"></i>
-            <div>
-                <div class="current-label">Current name</div>
-                <div class="current-name">{{ cat_data.category_Name }}</div>
+{% extends 'sidebar.html' %}
+{% block content %}
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/editcategory.css' %}" />
+    <title>Edit Category</title>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-2"></div>
+            <div class="col-7">
+                <div class="editcat-wrapper">
+                    <div class="editcat-card">
+                        <!-- Icon badge -->
+                        <div class="editcat-icon">
+                            <i class="bi bi-pencil-square"></i>
+                        </div>
+                        <h2>Edit Category</h2>
+                        <p class="subtitle">Rename your category to keep your journals neatly organised.</p>
+                        <!-- Current value display -->
+                        <div class="editcat-current">
+                            <i class="bi bi-tag-fill"></i>
+                            <div>
+                                <div class="current-label">Current name</div>
+                                <div class="current-name">{{ cat_data.category_Name }}</div>
+                            </div>
+                        </div>
+                        <!-- Edit form -->
+                        <form method="POST" action="">
+                            {% csrf_token %}
+                            <div class="editcat-form-group">
+                                <label for="cat-name">New Category Name</label>
+                                <input type="text"
+                                       id="cat-name"
+                                       name="name"
+                                       value="{{ cat_data.category_Name }}"
+                                       placeholder="Enter new category name…"
+                                       autocomplete="off"
+                                       required />
+                            </div>
+                            <div class="editcat-actions">
+                                <button type="submit" class="btn-editcat-update">
+                                    <i class="bi bi-check2-circle"></i> Update Category
+                                </button>
+                                <a href="{% url 'categories' %}" class="btn-editcat-cancel">
+                                    <i class="bi bi-x-lg"></i> Cancel
+                                </a>
+                            </div>
+                        </form>
+                        {% if message %}
+                            <div class="editcat-alert">
+                                <i class="bi bi-check-circle-fill"></i>
+                                {{ message }}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
             </div>
-        </div>
-
-        <!-- Edit form -->
-        <form method="POST" action="">
-            {% csrf_token %}
-            <div class="editcat-form-group">
-                <label for="cat-name">New Category Name</label>
-                <input
-                    type="text"
-                    id="cat-name"
-                    name="name"
-                    value="{{ cat_data.category_Name }}"
-                    placeholder="Enter new category name…"
-                    autocomplete="off"
-                    required
-                />
-            </div>
-
-            <div class="editcat-actions">
-                <button type="submit" class="btn-editcat-update">
-                    <i class="bi bi-check2-circle"></i> Update Category
-                </button>
-                <a href="{% url 'categories' %}" class="btn-editcat-cancel">
-                    <i class="bi bi-x-lg"></i> Cancel
-                </a>
-            </div>
-        </form>
-
-        {% if message %}
-        <div class="editcat-alert">
-            <i class="bi bi-check-circle-fill"></i>
-            {{ message }}
-        </div>
-        {% endif %}
-
-    </div>
-</div>
         </div>
     </div>
-</div>
-
 {% endblock %}
