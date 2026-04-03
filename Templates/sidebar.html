@@ -1,212 +1,68 @@
 {% load static %}
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Zen Sidebar</title>
-    <style>
-    :root {
-    --primary: #8eaf9e; 
-    --primary-dark: #7a9688;
-    --bg-light: #f5f1ea;
-    --bg-dark: #171b19;
-    --text-main: #2e2e2e;
-    --text-muted: #0a4521;
-}
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" sizes="48x48" href="{% static 'images/main.png' %}" />
+    <link rel="stylesheet" href="{% static 'css/base.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/components/sidebar.css' %}" />
+  </head>
+  <body>
+    <div class="sidebar">
+      <div class="logo">
+        <img
+          src="{%static 'images/zen.png' %}"
+          alt="Zen Logo"
+          style="height: 100px; width: 150px"
+        />
+      </div>
 
-body {
-    margin: 0;
-    font-family: 'Segoe UI', sans-serif;
-    background-color: var(--bg-light);
-    display: flex;
-}
+      <ul class="nav-links">
+        <li>
+          <a href="{% url 'addjournal' %}"
+            ><i class="bi bi-journals"></i> Start Journaling</a
+          >
+        </li>
+        <li>
+          <a href="{% url 'viewjournal' %}"
+            ><i class="bi bi-book-fill"></i> View Journals</a
+          >
+        </li>
+        <li>
+          <a href="{% url 'categories' %}"
+            ><i class="bi bi-folder"></i> Categories</a
+          >
+        </li>
+    
+        <li>
+          <a href="{% url 'journal_calendar' %}"
+            ><i class="bi bi-calendar3"></i> Journal Calendar</a
+          >
+        </li>
+        <li>
+          <a href="{% url 'Reviews' %}"><i class="bi bi-star"></i>Reviews</a>
+        </li>
+        <li>
+          <a href="{% url 'UserProfile' %}"
+            ><i class="bi bi-person-circle"></i>My Profile</a
+          >
+        </li>
+        <li>
+          <a href="{% url 'Changepw' %}"
+            ><i class="bi bi-key"></i>Change Password</a
+          >
+        </li>
+      </ul>
 
-/* Sidebar */
-.sidebar {
-    width: 250px;
-    height: 100vh;
-    background-color: var(--primary-dark);
-    padding: 20px;
-    box-sizing: border-box;
-    position: fixed;
-    left: 0;
-    top: 0;
-    color: white;
-}
-
-.logo {
-    text-align: center;
-    margin-bottom: 30px;
-}
-
-.logo h2 {
-    margin: 0;
-    color: white;
-}
-
-.nav-links {
-    list-style: none;
-    padding: 0;
-}
-
-.nav-links li {
-    margin: 8px 0;
-}
-
-.nav-links a {
-    text-decoration: none;
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 16px;
-    font-weight: 500;
-    padding: 14px 18px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    border-radius: 12px;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-}
-
-.nav-links a::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 4px;
-    height: 100%;
-    background: rgba(255, 255, 255, 0.3);
-    transform: scaleY(0);
-    transition: transform 0.3s ease;
-}
-
-.nav-links a:hover {
-    background: rgba(255, 255, 255, 0.1);
-    color: white;
-    transform: translateX(4px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-.nav-links a:hover::before {
-    transform: scaleY(1);
-}
-
-.nav-links a i {
-    font-size: 18px;
-    width: 20px;
-    text-align: center;
-    opacity: 0.8;
-    transition: opacity 0.3s ease;
-}
-
-.nav-links a:hover i {
-    opacity: 1;
-}
-
-.logout-section {
-    position: absolute;
-    bottom: 30px;
-    left: 25px;
-    right: 25px;
-}
-
-.logout-btn {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 18px;
-    background: rgba(255, 255, 255, 0.1);
-    color: rgba(255, 255, 255, 0.9);
-    text-decoration: none;
-    border-radius: 12px;
-    font-weight: 500;
-    transition: all 0.3s ease;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.logout-btn:hover {
-    background: rgba(255, 0, 0, 0.2);
-    color: white;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(255, 0, 0, 0.2);
-    border-color: rgba(255, 0, 0, 0.3);
-}
-
-.logout-btn i {
-    font-size: 18px;
-    opacity: 0.8;
-}
-
-.logout-btn:hover i {
-    opacity: 1;
-}
-
-/* Main Content */
-.container-fluid {
-    margin-left: 280px;
-    padding: 40px;
-    width: calc(100% - 280px);
-    min-height: 100vh;
-    background: var(--bg-light);
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-    .sidebar {
-        width: 100%;
-        height: auto;
-        position: relative;
-        box-shadow: none;
-    }
-
-    .container-fluid {
-        margin-left: 0;
-        width: 100%;
-        padding: 20px;
-    }
-
-    .logout-section {
-        position: static;
-        margin-top: 20px;
-    }
-}
-    </style>
-</head>
-<body>
-
-<div class="sidebar">
-    <div class="logo">
-     <img src="{%static 'images/zen.png' %}" alt="Zen Logo" style="height: 100px; width: 150px;">
-        
-    </div>
-
-    <ul class="nav-links">
-        <li><a href="{% url 'UserProfile' %}"><i class="bi bi-person-circle"></i>My Profile</a></li>
-        <li><a href="{% url 'Editprofile' %}"><i class="bi bi-pencil-square"></i>Edit Profile</a></li>
-        <li><a href="{% url 'Changepw' %}"><i class="bi bi-key"></i>Change Password</a></li>
-        <li><a href="{% url 'Reviews' %}"><i class="bi bi-star"></i>Reviews</a></li>
-        <li><a href="{% url 'addjournal' %}"><i class="bi bi-journals"></i>  Start Journaling</a></li>
-        <li><a href="{% url 'viewjournal' %}"><i class="bi bi-book-fill"></i> View Journals</a></li>
-        <li><a href="{% url 'journal_calendar' %}"><i class="bi bi-calendar3"></i> Journal Calendar</a></li>
-       
-    </ul>
-
-    <div class="logout-section">
+      <div class="logout-section">
         <a href="{% url 'logout' %}" class="logout-btn">
-            <i class="bi bi-box-arrow-right"></i>Log Out
+          <i class="bi bi-box-arrow-right"></i>Log Out
         </a>
+      </div>
     </div>
-</div>
-<div class="row">
-    <div class="col-3"></div>
-    <div class="col-9">
-        {% block content %}
-        {% endblock %}
+    <div class="row">
+      <div class="col-3"></div>
+      <div class="col-9">{% block content %} {% endblock %}</div>
     </div>
-</div>
-
-
-
-
-</body>
+  </body>
 </html>

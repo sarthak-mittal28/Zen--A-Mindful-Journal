@@ -1,0 +1,113 @@
+/* === FAQ Page === */
+
+.faq-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 56px 20px 80px;
+    min-height: 80vh;
+}
+
+/* Page heading */
+.faq-heading {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 6px;
+    letter-spacing: -0.3px;
+}
+
+.faq-subheading {
+    font-size: 0.97rem;
+    color: #888;
+    margin-bottom: 44px;
+    text-align: center;
+}
+
+/* Accordion container */
+.faq-list {
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Each accordion item card */
+.faq-item {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(142, 175, 158, 0.12), 0 1px 4px rgba(0,0,0,0.05);
+    overflow: hidden;
+    border: 1.5px solid transparent;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.faq-item:hover {
+    border-color: rgba(142, 175, 158, 0.45);
+    box-shadow: 0 8px 28px rgba(142, 175, 158, 0.18), 0 2px 8px rgba(0,0,0,0.06);
+}
+
+/* Accordion button */
+.faq-item .accordion-button {
+    background: #ffffff;
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.98rem;
+    font-weight: 600;
+    padding: 20px 24px;
+    border: none;
+    box-shadow: none;
+    gap: 12px;
+}
+
+.faq-item .accordion-button:not(.collapsed) {
+    background: rgba(142, 175, 158, 0.07);
+    color: #3d6b55;
+    box-shadow: none;
+}
+
+.faq-item .accordion-button::after {
+    filter: hue-rotate(100deg) saturate(0.6);
+    transition: transform 0.3s ease;
+}
+
+.faq-item .accordion-button:focus {
+    box-shadow: none;
+    outline: none;
+}
+
+/* Collapse body */
+.faq-item .accordion-collapse {
+    background: #ffffff;
+}
+
+.faq-item .accordion-body {
+    padding: 4px 24px 22px;
+    font-size: 0.94rem;
+    color: #555;
+    line-height: 1.75;
+    border-top: 1.5px solid #f0ede8;
+}
+
+/* Decorative icon before each question */
+.faq-item .accordion-button h6 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+/* Empty state */
+.faq-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: #aaa;
+    font-size: 1rem;
+}
+
+.faq-empty i {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 12px;
+    color: #c5d9cf;
+}

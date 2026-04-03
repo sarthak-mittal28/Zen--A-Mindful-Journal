@@ -1,0 +1,35 @@
+@import url("base.css");
+
+.hero-section {
+  background: linear-gradient(135deg, #8eaf9e 0%, #6b8f7c 100%);
+  color: white;
+  padding: 80px 0;
+  margin-bottom: 60px;
+}
+
+.feature-card {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  height: 100%;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+}
+
+.feature-icon {
+  font-size: 3rem;
+  color: #8eaf9e;
+  margin-bottom: 20px;
+}
+
+.mission-section {
+  background: white;
+  border-radius: 15px;
+  padding: 60px;
+  margin: 60px 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}

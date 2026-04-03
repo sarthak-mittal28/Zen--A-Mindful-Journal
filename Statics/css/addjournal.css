@@ -1,0 +1,268 @@
+/* Add Journal Page */
+
+.addjournal-wrapper {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 80vh;
+    padding: 40px 20px;
+}
+
+.addjournal-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 50px 44px 44px;
+    box-shadow: 0 8px 32px rgba(142, 175, 158, 0.18), 0 2px 8px rgba(0,0,0,0.06);
+    width: 100%;
+    max-width: 860px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative top accent bar */
+.addjournal-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #8eaf9e 0%, #7a9688 100%);
+}
+
+/* Card header */
+.addjournal-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 36px;
+}
+
+.addjournal-icon {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #8eaf9e 0%, #7a9688 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(142, 175, 158, 0.35);
+}
+
+.addjournal-icon i {
+    font-size: 28px;
+    color: white;
+}
+
+.addjournal-header-text h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #2e2e2e;
+    margin: 0 0 4px;
+}
+
+.addjournal-header-text p {
+    font-size: 0.92rem;
+    color: #888;
+    margin: 0;
+}
+
+/* Form layout — two columns for smaller fields */
+.addjournal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 28px;
+}
+
+.addjournal-grid .field-full {
+    grid-column: 1 / -1;
+}
+
+/* Field groups */
+.field-group {
+    margin-bottom: 22px;
+}
+
+.field-group label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.field-group .form-control,
+.field-group .form-select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e8e8e8;
+    border-radius: 12px;
+    font-size: 0.96rem;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    color: #2e2e2e;
+    background: #fafafa;
+    box-sizing: border-box;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    outline: none;
+    appearance: none;
+}
+
+.field-group .form-control:focus,
+.field-group .form-select:focus {
+    border-color: #8eaf9e;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(142, 175, 158, 0.15);
+}
+
+/* Custom file input */
+.field-group input[type="file"].form-control {
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+/* Mood emoji options */
+.mood-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 2px;
+}
+
+.mood-option input[type="radio"] {
+    display: none;
+}
+
+.mood-option label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 14px;
+    border: 2px solid #e8e8e8;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #777;
+    background: #fafafa;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+    user-select: none;
+}
+
+.mood-option label .mood-emoji {
+    font-size: 1.5rem;
+}
+
+.mood-option input[type="radio"]:checked + label {
+    border-color: #8eaf9e;
+    background: rgba(142, 175, 158, 0.1);
+    color: #4a7c63;
+}
+
+/* Favorite toggle */
+.favorite-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border: 2px solid #e8e8e8;
+    border-radius: 12px;
+    background: #fafafa;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.favorite-row:hover {
+    border-color: #8eaf9e;
+    background: rgba(142, 175, 158, 0.06);
+}
+
+.favorite-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #8eaf9e;
+    cursor: pointer;
+}
+
+.favorite-row .fav-label-text {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: #444;
+}
+
+.favorite-row .fav-label-text span {
+    font-size: 0.8rem;
+    color: #aaa;
+    display: block;
+}
+
+/* CKEditor */
+.ck-editor__editable_inline {
+    min-height: 320px !important;
+    border-radius: 0 0 12px 12px !important;
+    font-family: 'Inter', 'Segoe UI', sans-serif !important;
+    font-size: 0.96rem !important;
+}
+
+.ck.ck-toolbar {
+    border-radius: 12px 12px 0 0 !important;
+}
+
+.ck.ck-editor__main > .ck-editor__editable:not(.ck-focused) {
+    border: 2px solid #e8e8e8 !important;
+}
+
+.ck.ck-editor__main > .ck-editor__editable.ck-focused {
+    border-color: #8eaf9e !important;
+    box-shadow: 0 0 0 4px rgba(142, 175, 158, 0.15) !important;
+}
+
+/* Submit button */
+.btn-addjournal {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #8eaf9e 0%, #7a9688 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    box-shadow: 0 4px 14px rgba(142, 175, 158, 0.4);
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-addjournal:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(142, 175, 158, 0.45);
+    opacity: 0.95;
+}
+
+.btn-addjournal:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 10px rgba(142, 175, 158, 0.3);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Divider */
+.section-divider {
+    border: none;
+    border-top: 1.5px solid #f0ede8;
+    margin: 28px 0;
+}

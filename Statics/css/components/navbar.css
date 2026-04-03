@@ -1,0 +1,16 @@
+.navbar {
+  backdrop-filter: blur(8px);
+  background: rgba(245, 241, 234, 0.9);
+}
+
+.btn-primary-custom {
+  background: var(--primary);
+  border: none;
+  border-radius: 50px;
+  padding: 10px 28px;
+  color: white;
+}
+
+.btn-primary-custom:hover {
+  background: var(--primary-dark);
+}

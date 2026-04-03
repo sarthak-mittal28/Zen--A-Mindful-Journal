@@ -1,0 +1,243 @@
+/* === All Categories Page === */
+
+.allcat-wrapper {
+    padding: 40px 32px 80px;
+}
+
+/* Page header */
+.allcat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.allcat-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-main, #2e2e2e);
+    letter-spacing: -0.3px;
+    margin: 0;
+}
+
+.allcat-title span {
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: #999;
+    margin-left: 10px;
+}
+
+/* Add Category button */
+.btn-allcat-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    background: linear-gradient(135deg, #8eaf9e 0%, #7a9688 100%);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.2px;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(142, 175, 158, 0.38);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-allcat-add:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(142, 175, 158, 0.45);
+    opacity: 0.95;
+    color: #fff;
+}
+
+.btn-allcat-add:active {
+    transform: translateY(0);
+}
+
+/* Grid of category cards */
+.allcat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+/* Individual category card */
+.cat-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 28px 26px 22px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.07), 0 1px 4px rgba(0,0,0,0.04);
+    position: relative;
+    overflow: hidden;
+    border: 1.5px solid transparent;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    animation: catFadeIn 0.4s ease both;
+}
+
+.cat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 32px rgba(0,0,0,0.11), 0 2px 8px rgba(0,0,0,0.06);
+}
+
+@keyframes catFadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Accent top bar – 8 rotating focus colors */
+.cat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    border-radius: 18px 18px 0 0;
+}
+
+/* Color 1 – Sage Green (matches primary) */
+.cat-card:nth-child(8n+1)::before { background: linear-gradient(90deg, #8eaf9e, #6b9e87); }
+.cat-card:nth-child(8n+1):hover   { border-color: rgba(142,175,158,0.5); }
+.cat-card:nth-child(8n+1) .cat-icon { background: rgba(142,175,158,0.12); color: #5a9278; }
+
+/* Color 2 – Dusty Rose */
+.cat-card:nth-child(8n+2)::before { background: linear-gradient(90deg, #c9848a, #b56b72); }
+.cat-card:nth-child(8n+2):hover   { border-color: rgba(201,132,138,0.5); }
+.cat-card:nth-child(8n+2) .cat-icon { background: rgba(201,132,138,0.12); color: #b56b72; }
+
+/* Color 3 – Warm Amber */
+.cat-card:nth-child(8n+3)::before { background: linear-gradient(90deg, #d4a055, #c08a3a); }
+.cat-card:nth-child(8n+3):hover   { border-color: rgba(212,160,85,0.5); }
+.cat-card:nth-child(8n+3) .cat-icon { background: rgba(212,160,85,0.12); color: #c08a3a; }
+
+/* Color 4 – Slate Blue */
+.cat-card:nth-child(8n+4)::before { background: linear-gradient(90deg, #7b9ec9, #607eb5); }
+.cat-card:nth-child(8n+4):hover   { border-color: rgba(123,158,201,0.5); }
+.cat-card:nth-child(8n+4) .cat-icon { background: rgba(123,158,201,0.12); color: #607eb5; }
+
+/* Color 5 – Muted Lavender */
+.cat-card:nth-child(8n+5)::before { background: linear-gradient(90deg, #a98bbf, #8f6fab); }
+.cat-card:nth-child(8n+5):hover   { border-color: rgba(169,139,191,0.5); }
+.cat-card:nth-child(8n+5) .cat-icon { background: rgba(169,139,191,0.12); color: #8f6fab; }
+
+/* Color 6 – Soft Teal */
+.cat-card:nth-child(8n+6)::before { background: linear-gradient(90deg, #5db8b2, #459e98); }
+.cat-card:nth-child(8n+6):hover   { border-color: rgba(93,184,178,0.5); }
+.cat-card:nth-child(8n+6) .cat-icon { background: rgba(93,184,178,0.12); color: #459e98; }
+
+/* Color 7 – Terracotta */
+.cat-card:nth-child(8n+7)::before { background: linear-gradient(90deg, #cc7a55, #b86140); }
+.cat-card:nth-child(8n+7):hover   { border-color: rgba(204,122,85,0.5); }
+.cat-card:nth-child(8n+7) .cat-icon { background: rgba(204,122,85,0.12); color: #b86140; }
+
+/* Color 8 – Olive */
+.cat-card:nth-child(8n+8)::before { background: linear-gradient(90deg, #a0ab6a, #8a9452); }
+.cat-card:nth-child(8n+8):hover   { border-color: rgba(160,171,106,0.5); }
+.cat-card:nth-child(8n+8) .cat-icon { background: rgba(160,171,106,0.12); color: #8a9452; }
+
+/* Category icon circle */
+.cat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+    transition: background 0.2s;
+}
+
+/* Category name */
+.cat-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #2e2e2e;
+    margin: 0 0 6px;
+    letter-spacing: -0.1px;
+}
+
+/* Subtle divider */
+.cat-divider {
+    border: none;
+    border-top: 1.5px solid #f0ede8;
+    margin: 16px 0 14px;
+}
+
+/* Action buttons row */
+.cat-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-cat-edit,
+.btn-cat-delete {
+    flex: 1;
+    padding: 8px 0;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    letter-spacing: 0.2px;
+}
+
+.btn-cat-edit {
+    background: rgba(142, 175, 158, 0.13);
+    color: #3d7a5e;
+    border: 1.5px solid rgba(142, 175, 158, 0.4);
+}
+
+.btn-cat-edit:hover {
+    background: #8eaf9e;
+    color: #fff;
+    border-color: #8eaf9e;
+    box-shadow: 0 4px 12px rgba(142,175,158,0.35);
+    transform: translateY(-1px);
+}
+
+.btn-cat-delete {
+    background: rgba(201, 132, 138, 0.1);
+    color: #b56b72;
+    border: 1.5px solid rgba(201, 132, 138, 0.35);
+}
+
+.btn-cat-delete:hover {
+    background: #c9848a;
+    color: #fff;
+    border-color: #c9848a;
+    box-shadow: 0 4px 12px rgba(201,132,138,0.35);
+    transform: translateY(-1px);
+}
+
+/* Empty state */
+.allcat-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 70px 20px;
+    color: #bbb;
+}
+
+.allcat-empty i {
+    font-size: 2.8rem;
+    display: block;
+    margin-bottom: 14px;
+    color: #d5cfc8;
+}
+
+.allcat-empty p {
+    font-size: 1rem;
+    margin: 0;
+}

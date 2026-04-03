@@ -1,0 +1,151 @@
+/* Footer */
+.zen-footer {
+  background-color: white;
+  padding: 60px 0 20px;
+  border-top: 2px solid #dcd7cf;
+}
+
+.footer-top {
+  padding: 30px 0 40px;
+}
+
+.footer-brand {
+  margin-bottom: 20px;
+}
+
+.footer-brand h5 {
+  font-weight: 900;
+  color: var(--text-main);
+  margin-bottom: 15px;
+  font-size: 24px;
+}
+
+.footer-tagline {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 15px;
+}
+
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: white;
+  color: var(--primary);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  font-size: 16px;
+}
+
+.social-icon:hover {
+  background: var(--primary);
+  color: white;
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(142, 175, 158, 0.3);
+}
+
+.footer-heading {
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 20px;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  margin-bottom: 12px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 14px;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-links a:hover {
+  color: var(--primary);
+  margin-left: 4px;
+}
+
+.footer-contact {
+  font-size: 14px;
+}
+
+.contact-item {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  align-items: flex-start;
+  color: var(--text-main);
+}
+
+.contact-item i {
+  color: var(--primary);
+  font-size: 18px;
+  min-width: 20px;
+}
+
+.contact-item span {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.btn-start-journaling {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--primary);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  margin-top: 20px;
+  box-shadow: 0 4px 12px rgba(142, 175, 158, 0.2);
+}
+
+.btn-start-journaling:hover {
+  background: var(--primary-dark);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(142, 175, 158, 0.3);
+}
+
+.footer-divider {
+  border-top: 1px solid #dcd7cf;
+  margin: 40px 0;
+}
+
+.footer-bottom {
+  padding: 20px 0;
+  font-size: 13px;
+  color: #999;
+}
+
+.footer-bottom p {
+  margin: 0;
+  font-size: 13px;
+}

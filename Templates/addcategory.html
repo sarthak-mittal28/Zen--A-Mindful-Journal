@@ -1,22 +1,50 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <form method="POST" action="">
-        {% csrf_token %}
-        <label>Category Name</label>
-        <input type="text" name="c">
-        <button type="submit">Add</button>
-    </form>
+{% extends 'sidebar.html' %} {% block content %} {% load static %}
 
-{% if message %} 
-<script>
- alert("{{ message }}");
-</script>
-{% endif %}
-</body>
-</html>
+<link rel="stylesheet" href="{% static 'css/addcategory.css' %}" />
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-2"></div>
+        <div class="col-7">
+<div class="addcat-wrapper">
+    <div class="addcat-card">
+
+        <div class="addcat-icon">
+            <i class="bi bi-tag-fill"></i>
+        </div>
+
+        <h2>Add New Category</h2>
+        <p class="subtitle">Organise your journals by creating a custom category.</p>
+
+        <form method="POST" action="">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="cat-name">Category Name</label>
+                <input
+                    type="text"
+                    id="cat-name"
+                    name="c"
+                    placeholder="e.g. Mindfulness, Travel, Work…"
+                    autocomplete="off"
+                    required
+                />
+            </div>
+            <button type="submit" class="btn-addcat">
+                <i class="bi bi-plus-circle"></i> Add Category
+            </button>
+        </form>
+
+        {% if message %}
+        <div class="addcat-alert">
+            <i class="bi bi-check-circle-fill"></i>
+            {{ message }}
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

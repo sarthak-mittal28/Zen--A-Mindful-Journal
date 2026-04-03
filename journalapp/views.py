@@ -2,8 +2,76 @@ from django.shortcuts import render, redirect
 from journalapp.models import *
 from django.conf import settings
 from django.core.mail import send_mail
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+from django.utils import timezone
+import json
+from .models import Conversation
+
+from openai import OpenAI
+
+
+client = OpenAI(
+    api_key="014810ff-1fec-481d-9589-37e3e1890b73",
+    base_url="https://api.sambanova.ai/v1",
+)
+
 
 # Create your views here.
+
+def chatbot(request):
+    return render(request, 'chatbot.html')
+
+@csrf_exempt
+def chat_api(request):
+    if request.method == 'POST':
+        try:
+            data = json.loads(request.body)
+            user_message = data.get('message', '')
+
+            # Rule based responses
+            responses = {
+                'hello': "Hi there! How can I help you today?",
+                'hi': "Hello! What can I do for you?",
+                'time': f"It's {timezone.localtime().strftime('%I:%M %p')}",
+            }
+
+            response = None
+            for keyword, reply in responses.items():
+                if keyword in user_message.lower():
+                    response = reply
+                    break
+
+            # If no rule match → call SambaNova AI
+            if not response:
+                completion = client.chat.completions.create(
+                    model="Meta-Llama-3.1-8B-Instruct",
+                    messages=[
+                        {"role": "system", "content": "You are a helpful assistant. Keep answers short."},
+                        {"role": "user", "content": user_message}
+                    ],
+                    max_tokens=150,
+                    temperature=0.7,
+                )
+
+                response = completion.choices[0].message.content.strip()
+
+            Conversation.objects.create(
+                user_input=user_message,
+                bot_response=response
+            )
+
+            return JsonResponse({
+                "response": response,
+                "time": timezone.localtime().strftime('%I:%M %p')
+            })
+
+        except Exception as e:
+            return JsonResponse({"error": str(e)}, status=400)
+
+    return JsonResponse({'error': 'Invalid request method'}, status=405)
+
+    
 def Homepage(request):
     return render(request, "Homepage.html")
 
@@ -65,7 +133,7 @@ def myreviews(request):
         x.content=request.POST.get("reviewmessage")
 
         x.save()
-        return render(request, "myreviews.html", {"messages": "Review submitted successfully!"})
+        return render(request, "myreviews.html", {"review_msg": "Review submitted successfully!"})
     else:
         return render(request, "myreviews.html")
 
@@ -155,13 +223,14 @@ def allcategory(request):
 
 
 def addcategory(request):
+    category=Category.objects.all()
     if request.method=="POST":
         cat_data=Category()
         cat_data.category_Name= request.POST.get("c")
         cat_data.save()
-        return render(request, "allcategory.html", {'message': "Category Added Successfully! You are Good to go to start your journal"})
+        return render(request, "allcategory.html", {"category" : category,'message': "Category Added Successfully! You are Good to go to start your journal"})
     else:
-       return render(request , "addcategory.html" )
+       return render(request , "addcategory.html", {"category" : category} )
 
 def delete_cat(request, id):
     c=Category.objects.get(id=id)

@@ -52,8 +52,9 @@ urlpatterns = [
     path("videos/", views.all_video, name='videos'),
     path("videos/<int:id>/", views.video_detail, name='video_detail'),
     path("publicfeed/", views.public_feed, name='publicfeed'),
-    path("publicfeed/<int:id>/", views.view_public_journal, name='view_public_journal'),
     path("journal_calendar/", views.journal_calendar, name='journal_calendar'),
+    path('chatbot/', views.chatbot, name='chatbot'),
+    path('chat_api/', views.chat_api, name='chat_api'),
 ]
 
 

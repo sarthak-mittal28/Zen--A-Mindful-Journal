@@ -1,261 +1,238 @@
-<!DOCTYPE html>
+{% load static %}
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>About Us — Zen</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <style>
-        body {
-            background-color: #e4eaeb;
-            font-family: 'Segoe UI', sans-serif;
-        }
-        .hero-section {
-            background: linear-gradient(135deg, #8eaf9e 0%, #6b8f7c 100%);
-            color: white;
-            padding: 80px 0;
-            margin-bottom: 60px;
-        }
-        .feature-card {
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease;
-            height: 100%;
-        }
-        .feature-card:hover {
-            transform: translateY(-5px);
-        }
-        .feature-icon {
-            font-size: 3rem;
-            color: #8eaf9e;
-            margin-bottom: 20px;
-        }
-        .mission-section {
-            background: white;
-            border-radius: 15px;
-            padding: 60px;
-            margin: 60px 0;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-        .stats-section {
-            background: linear-gradient(135deg, #2c5f5f 0%, #1a3a3a 100%);
-            color: white;
-            padding: 60px 0;
-            margin: 60px 0;
-        }
-        .stat-number {
-            font-size: 3rem;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-        .team-section {
-            margin: 80px 0;
-        }
-        .team-member {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        .team-avatar {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #8eaf9e, #6b8f7c);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 20px;
-            font-size: 3rem;
-            color: white;
-        }
-    </style>
-</head>
-<body>
-    {% include 'navbar.html' %}
+     <link rel="icon" sizes="48x48" href="{% static 'images/main.png' %}" />
+    <meta name="description" content="Learn about Zen — your mindful journaling companion for daily reflection, mood tracking, and personal growth." />
+    <link rel="stylesheet" href="{% static 'css/aboutus.css' %}" />
+  </head>
+  <body>
+  {% include 'navbar.html' %}
 
     <!-- Hero Section -->
     <section class="hero-section">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-6">
-                    <h1 class="display-4 fw-bold mb-4">About Us - Zen</h1>
-                    <p class="lead mb-4">
-                        Your mindful companion for daily reflection and personal growth.
-                        We believe that small, consistent practices can create profound changes in your life.
-                    </p>
-                    <a href="{% url 'register' %}" class="btn btn-light btn-lg px-4 py-3">
-                        <i class="bi bi-journal-plus me-2"></i>Start Your Journey
-                    </a>
-                </div>
-                <div class="col-lg-6 text-center">
-                    <i class="bi bi-journal-book" style="font-size: 8rem; color: rgba(255,255,255,0.8);"></i>
-                </div>
-            </div>
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <h1 class="display-4 fw-bold mb-4">About Zen</h1>
+            <p class="lead mb-4">
+              A mindful journaling space built for reflection, growth, and
+              self-discovery. Write freely, track your moods, and find clarity
+              in the everyday.
+            </p>
+            <a
+              href="{% url 'register' %}"
+              class="btn btn-light btn-lg px-4 py-3"
+            >
+              <i class="bi bi-journal-plus me-2"></i>Start Your Journey
+            </a>
+          </div>
+          <div class="col-lg-6 text-center">
+            <i
+              class="bi bi-journal-bookmark-fill"
+              style="font-size: 8rem; color: rgba(255, 255, 255, 0.8)"
+            ></i>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- Mission Section -->
     <div class="container">
-        <section class="mission-section">
-            <div class="row align-items-center">
-                <div class="col-lg-6">
-                    <h2 class="h1 mb-4" style="color: #2c5f5f;">Our Mission</h2>
-                    <p class="lead mb-4">
-                        Zen is more than just a journaling app—it's a companion for your personal growth journey.
-                        We understand that life can be overwhelming, and finding moments of peace and reflection
-                        is essential for mental well-being.
-                    </p>
-                    <p class="mb-4">
-                        Our platform combines the ancient wisdom of mindfulness with modern technology to create
-                        a safe, private space where you can explore your thoughts, track your emotions, and
-                        cultivate self-awareness through consistent journaling practices.
-                    </p>
-                    <div class="d-flex gap-3">
-                        <div class="text-center">
-                            <div class="stat-number text-primary">10K+</div>
-                            <small class="text-muted">Active Users</small>
-                        </div>
-                        <div class="text-center">
-                            <div class="stat-number text-primary">50K+</div>
-                            <small class="text-muted">Journal Entries</small>
-                        </div>
-                        <div class="text-center">
-                            <div class="stat-number text-primary">4.8★</div>
-                            <small class="text-muted">User Rating</small>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6 text-center">
-                    <i class="bi bi-peace" style="font-size: 6rem; color: #8eaf9e;"></i>
-                </div>
-            </div>
-        </section>
 
-        <!-- Features Section -->
-        <section class="mb-5">
-            <h2 class="text-center h1 mb-5" style="color: #2c5f5f;">Why Choose Zen?</h2>
-            <div class="row g-4">
-                <div class="col-md-4">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="bi bi-shield-check"></i>
-                        </div>
-                        <h4 class="mb-3">Privacy First</h4>
-                        <p>Your thoughts and reflections are sacred. We use end-to-end encryption and never share your personal data with third parties.</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="bi bi-lightning-charge"></i>
-                        </div>
-                        <h4 class="mb-3">Simple & Fast</h4>
-                        <p>No complicated interfaces or overwhelming features. Just pure, distraction-free journaling that fits into your busy life.</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="bi bi-graph-up"></i>
-                        </div>
-                        <h4 class="mb-3">Track Your Growth</h4>
-                        <p>Monitor your mood patterns, identify triggers, and celebrate your progress with insightful analytics and visualizations.</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="bi bi-palette"></i>
-                        </div>
-                        <h4 class="mb-3">Personalize Your Space</h4>
-                        <p>Create categories, add images, and customize your journaling experience to make it uniquely yours.</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="bi bi-cloud-download"></i>
-                        </div>
-                        <h4 class="mb-3">Export & Backup</h4>
-                        <p>Download your entries anytime. Your data belongs to you, and we make it easy to keep it safe and accessible.</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="bi bi-heart"></i>
-                        </div>
-                        <h4 class="mb-3">Community Support</h4>
-                        <p>Join a supportive community of mindful individuals. Share insights, get inspired, and grow together.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+      <!-- Mission Section -->
+      <section class="mission-section">
+        <div class="row align-items-center">
+          <div class="col-lg-7">
+            <h2 class="h1 mb-4" style="color: #2c5f5f">What is Zen?</h2>
+            <p class="lead mb-4">
+              Zen is a personal journaling platform designed to help you slow
+              down, reflect, and grow. In a world full of noise and distraction,
+              Zen gives you a quiet corner to write, think, and understand
+              yourself better.
+            </p>
+            <p class="mb-0">
+              Whether you're processing your day, exploring your emotions, or
+              simply documenting your life — Zen is built to make journaling
+              feel natural, private, and meaningful. Every entry you write is
+              yours, and you decide who (if anyone) sees it.
+            </p>
+          </div>
+          <div class="col-lg-5 text-center mt-4 mt-lg-0">
+            <i class="bi bi-peace" style="font-size: 6rem; color: #8eaf9e"></i>
+          </div>
+        </div>
+      </section>
 
-        <!-- Team Section -->
-        <section class="team-section">
-            <h2 class="text-center h1 mb-5" style="color: #2c5f5f;">Meet Our Team</h2>
-            <div class="row">
-                <div class="col-md-4">
-                    <div class="team-member">
-                        <div class="team-avatar">
-                            <i class="bi bi-person-circle"></i>
-                        </div>
-                        <h5>Sarah Chen</h5>
-                        <p class="text-muted">Founder & Mindfulness Expert</p>
-                        <p class="small">Former therapist with 10+ years helping people find peace through reflection.</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="team-member">
-                        <div class="team-avatar">
-                            <i class="bi bi-person-circle"></i>
-                        </div>
-                        <h5>Michael Rodriguez</h5>
-                        <p class="text-muted">Lead Developer</p>
-                        <p class="small">Passionate about creating technology that serves human well-being and mental health.</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="team-member">
-                        <div class="team-avatar">
-                            <i class="bi bi-person-circle"></i>
-                        </div>
-                        <h5>Emma Thompson</h5>
-                        <p class="text-muted">UX Designer</p>
-                        <p class="small">Dedicated to designing interfaces that feel calming and encourage daily practice.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+      <!-- Features Section -->
+      <section class="mb-5">
+        <h2 class="text-center h1 mb-5" style="color: #2c5f5f">
+          Everything You Need to Journal Mindfully
+        </h2>
+        <div class="row g-4">
 
-        <!-- CTA Section -->
-        <section class="text-center py-5">
-            <div class="mission-section">
-                <h2 class="h1 mb-4" style="color: #2c5f5f;">Ready to Start Your Journey?</h2>
-                <p class="lead mb-4">
-                    Join thousands of people who have discovered the transformative power of mindful journaling.
-                </p>
-                <div class="d-flex justify-content-center gap-3">
-                    <a href="{% url 'register' %}" class="btn btn-primary btn-lg px-4 py-3">
-                        <i class="bi bi-person-plus me-2"></i>Create Free Account
-                    </a>
-                    <a href="{% url 'login' %}" class="btn btn-outline-primary btn-lg px-4 py-3">
-                        <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
-                    </a>
-                </div>
+          <div class="col-md-4">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="bi bi-pencil-square"></i>
+              </div>
+              <h4 class="mb-3">Rich Journal Entries</h4>
+              <p>
+                Write freely using a rich text editor. Add images, format your
+                thoughts, and create entries that feel personal and complete.
+              </p>
             </div>
-        </section>
+          </div>
+
+          <div class="col-md-4">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="bi bi-emoji-smile"></i>
+              </div>
+              <h4 class="mb-3">Mood Tracking</h4>
+              <p>
+                Log how you're feeling with each entry. Over time, see patterns
+                in your emotions and gain deeper insight into your mental state.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="bi bi-tags"></i>
+              </div>
+              <h4 class="mb-3">Categories & Organisation</h4>
+              <p>
+                Organise your entries into meaningful categories — gratitude,
+                goals, reflections, and more — so your journal stays structured
+                and easy to revisit.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="bi bi-lock"></i>
+              </div>
+              <h4 class="mb-3">Private by Default</h4>
+              <p>
+                Every entry is private unless you choose otherwise. You're in
+                full control of what you keep to yourself and what you share
+                with the world.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="bi bi-people"></i>
+              </div>
+              <h4 class="mb-3">Public Feed</h4>
+              <p>
+                Optionally share your entries publicly and explore reflections
+                from others. Find inspiration and feel less alone in your
+                journaling journey.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="bi bi-heart"></i>
+              </div>
+              <h4 class="mb-3">Favourites</h4>
+              <p>
+                Mark entries that matter most to you. Your favourites are always
+                a tap away, so your most cherished reflections never get buried.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="bi bi-calendar3"></i>
+              </div>
+              <h4 class="mb-3">Journal Calendar</h4>
+              <p>
+                Visualise your journaling habit on a calendar. See which days
+                you wrote and build a consistent, rewarding practice over time.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="bi bi-journal-text"></i>
+              </div>
+              <h4 class="mb-3">Mindfulness Blog</h4>
+              <p>
+                Explore curated articles on mindfulness, mental well-being, and
+                personal growth — written to complement and deepen your
+                journaling practice.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="bi bi-play-circle"></i>
+              </div>
+              <h4 class="mb-3">Guided Videos</h4>
+              <p>
+                Access mindfulness and guided journaling videos directly within
+                Zen — everything you need to support a calmer, more intentional
+                daily routine.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section class="text-center py-5">
+        <div class="mission-section">
+          <h2 class="h1 mb-4" style="color: #2c5f5f">
+            Ready to Begin?
+          </h2>
+          <p class="lead mb-4">
+            Your journal is waiting. Start writing today — no pressure, no
+            judgement, just you and your thoughts.
+          </p>
+          <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a
+              href="{% url 'register' %}"
+              class="btn btn-primary btn-lg px-4 py-3"
+            >
+              <i class="bi bi-person-plus me-2"></i>Create Free Account
+            </a>
+            <a
+              href="{% url 'login' %}"
+              class="btn btn-outline-primary btn-lg px-4 py-3"
+            >
+              <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+            </a>
+          </div>
+        </div>
+      </section>
+
     </div>
 
     {% include 'footer.html' %}
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-        crossorigin="anonymous"></script>
-</body>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </body>
 </html>
